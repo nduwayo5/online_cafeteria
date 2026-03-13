@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Cafeteria | Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Auth Screen -->
+    <div id="auth-screen" class="auth-container">
+        <h1 id="auth-title">Welcome</h1>
+
+        <div id="login-form">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="login-username" placeholder="Enter username">
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="login-password" placeholder="••••••••">
+            </div>
+            <button class="btn btn-primary" onclick="app.login()">Login</button>
+            <div class="toggle-auth">
+                Don't have an account? <span onclick="app.toggleAuth(true)">Register</span>
+            </div>
+        </div>
+
+        <div id="register-form" class="hidden">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="reg-username" placeholder="Choose a username">
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="reg-password" placeholder="••••••••">
+            </div>
+            <div class="input-group">
+                <label>Role</label>
+                <select id="reg-role">
+                    <option value="STUDENT">Student</option>
+                    <option value="STAFF">Staff</option>
+                    <option value="ADMIN">Administrator</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" onclick="app.register()">Create Account</button>
+            <div class="toggle-auth">
+                Already have an account? <span onclick="app.toggleAuth(false)">Login</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboard-screen" class="dashboard-container hidden">
+        <nav class="nav-bar">
+            <div class="logo">Cafeteria Hub</div>
+            <div id="admin-tabs" class="hidden" style="display: flex; gap: 1rem;">
+                <button class="tab-btn active" onclick="app.switchTab('menu')">Menu</button>
+                <button class="tab-btn" onclick="app.switchTab('categories')">Categories</button>
+                <button class="tab-btn" onclick="app.switchTab('users')">Users</button>
+                <button class="tab-btn" onclick="app.switchTab('orders')">Orders</button>
+            </div>
+            <div id="user-tabs" class="hidden" style="display: flex; gap: 1rem;">
+                <button class="tab-btn active" onclick="app.switchTab('student-menu')">Menu</button>
+                <button class="tab-btn" onclick="app.switchTab('student-categories')">Categories</button>
+                <button class="tab-btn" onclick="app.switchTab('student-orders')">My Orders</button>
+            </div>
+            <div class="user-info">
+                <span id="user-display">User: Guest</span>
+                <span id="role-badge"
+                    style="background: var(--primary); padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.8rem;">Role</span>
+                <button class="btn btn-primary" style="padding: 0.4rem 1rem; margin: 0;"
+                    onclick="app.logout()">Logout</button>
+            </div>
+        </nav>
+
+        <section id="admin-sections" class="hidden" style="margin-bottom: 3rem;">
+            <!-- Menu Management -->
+            <div id="section-menu" class="admin-tab-content">
+                <h2>Menu Management</h2>
+                <div class="card" style="margin-top: 1rem;">
+                    <div class="grid" style="grid-template-columns: 1fr 1fr 1fr auto; align-items: flex-end;">
+                        <div class="input-group" style="margin: 0;">
+                            <label>Item Name</label>
+                            <input type="text" id="menu-name">
+                        </div>
+                        <div class="input-group" style="margin: 0;">
+                            <label>Price</label>
+                            <input type="number" id="menu-price" step="0.01">
+                        </div>
+                        <div class="input-group" style="margin: 0;">
+                            <label>Category</label>
+                            <select id="menu-category"
+                                style="width: 100%; border: 1px solid var(--glass-border); border-radius: 8px; padding: 0.8rem; background: rgba(15, 23, 42, 0.5); color: white;">
+                                <option value="">Select a category</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-group" style="margin-top: 1rem;">
+                        <label>Description</label>
+                        <textarea id="menu-description"
+                            style="width: 100%; min-height: 80px; background: rgba(15, 23, 42, 0.5); border: 1px solid var(--glass-border); border-radius: 12px; color: white; padding: 0.8rem;"></textarea>
+                    </div>
+                    <input type="hidden" id="edit-item-id">
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                        <button id="add-item-btn" class="btn btn-primary" onclick="app.addMenuItem()"
+                            style="margin: 0;">Add Item</button>
+                        <button id="update-item-btn" class="btn btn-primary hidden" onclick="app.saveEdit()"
+                            style="margin: 0; background: var(--success);">Save Changes</button>
+                        <button id="cancel-edit-btn" class="btn hidden" onclick="app.cancelEdit()"
+                            style="margin: 0; background: var(--text-gray); width: auto; padding: 0.8rem 1.5rem;">Cancel</button>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 2rem;">
+                    <h3>Current Menu Items</h3>
+                    <div id="admin-menu-list" style="margin-top: 1rem;"></div>
+                </div>
+            </div>
+
+            <!-- Category Management -->
+            <div id="section-categories" class="admin-tab-content hidden">
+                <h2>Category Management</h2>
+                <div class="card" style="margin-top: 1rem;">
+                    <div id="cat-form-label" style="font-size: 0.9rem; color: var(--text-gray); margin-bottom: 0.8rem;">
+                        ➕ Add a new category</div>
+                    <div style="display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap;">
+                        <div class="input-group" style="margin: 0; flex: 1; min-width: 200px;">
+                            <label>Category Name</label>
+                            <input type="text" id="cat-name" placeholder="Enter category name">
+                        </div>
+                        <input type="hidden" id="edit-cat-id">
+                        <button id="cat-add-btn" class="btn btn-primary" onclick="app.addCategory()"
+                            style="margin: 0; white-space: nowrap;">Add Category</button>
+                        <div id="cat-edit-controls" class="hidden" style="display: flex; gap: 0.5rem;">
+                            <button class="btn btn-primary" onclick="app.saveCategoryEdit()"
+                                style="margin: 0; background: var(--success); white-space: nowrap;">Save
+                                Changes</button>
+                            <button class="btn" onclick="app.cancelCategoryEdit()"
+                                style="margin: 0; background: var(--text-gray); width: auto; padding: 0.8rem 1.2rem; white-space: nowrap;">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" style="margin-top: 2rem;">
+                    <h3>All Categories</h3>
+                    <div id="admin-cat-list" style="margin-top: 1rem;"></div>
+                </div>
+            </div>
+
+            <!-- User Management -->
+            <div id="section-users" class="admin-tab-content hidden">
+                <h2>User Management</h2>
+                <div class="card" style="margin-top: 1rem;">
+                    <h3>System Users</h3>
+                    <div id="admin-user-list" style="margin-top: 1rem;"></div>
+                </div>
+            </div>
+
+            <!-- Order Management (Admin View) -->
+            <div id="section-orders" class="admin-tab-content hidden">
+                <h2>Order Management</h2>
+                <div class="card" style="margin-top: 1rem;">
+                    <h3>All System Orders</h3>
+                    <div id="admin-orders-list" style="margin-top: 1rem;"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="user-sections" class="hidden" style="margin-bottom: 3rem;">
+            <div id="section-student-menu" class="admin-tab-content">
+                <h2>Today's Menu</h2>
+                <div id="menu-grid" class="grid" style="margin-top: 1.5rem;">
+                    <!-- Menu items injected here -->
+                </div>
+            </div>
+
+            <div id="section-student-categories" class="admin-tab-content hidden">
+                <h2>Menu Categories</h2>
+                <div id="student-cat-list" class="grid" style="margin-top: 1.5rem;">
+                    <!-- Categories injected here -->
+                </div>
+            </div>
+
+            <div id="section-student-orders" class="admin-tab-content hidden">
+                <h2>Order History</h2>
+                <div id="orders-list" class="grid" style="margin-top: 1.5rem;">
+                    <!-- Orders injected here -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

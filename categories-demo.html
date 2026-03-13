@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories Demo - Cafeteria System</title>
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --secondary: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --text-gray: #6b7280;
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --bg-dark: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            background: rgba(15, 23, 42, 0.5);
+            color: white;
+            font-size: 1rem;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin: 0.5rem 0.5rem 0.5rem 0;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn.btn-success {
+            background: var(--success);
+        }
+
+        .btn.btn-secondary {
+            background: var(--secondary);
+        }
+
+        .btn.hidden {
+            display: none;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .form-row .input-group {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 0;
+        }
+
+        .category-list {
+            margin-top: 1.5rem;
+        }
+
+        .category-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+            background: rgba(15, 23, 42, 0.3);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-item span {
+            font-weight: 600;
+        }
+
+        .category-item .category-id {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-left: 0.5rem;
+        }
+
+        .category-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .category-actions .btn {
+            padding: 0.3rem 0.8rem;
+            margin: 0;
+            font-size: 0.8rem;
+            min-width: auto;
+        }
+
+        .demo-note {
+            background: rgba(245, 158, 11, 0.2);
+            border: 1px solid var(--warning);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .demo-note h3 {
+            color: var(--warning);
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            color: var(--text-gray);
+            margin-top: 0.5rem;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .category-item {
+            animation: slideUp 0.3s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍽️ Category Management Demo</h1>
+            <p>Interactive demonstration of the cafeteria system's category features</p>
+        </div>
+
+        <div class="demo-note">
+            <h3>📋 Demo Mode</h3>
+            <p>This is a frontend demonstration showing how categories work in the cafeteria system. In the full application, these categories would be connected to a Spring Boot backend with MySQL database.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="total-categories">0</div>
+                <div class="stat-label">Total Categories</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="last-action">None</div>
+                <div class="stat-label">Last Action</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>➕ Add New Category</h2>
+            <div id="cat-form-label" style="font-size: 0.9rem; color: var(--text-gray); margin-bottom: 0.8rem;">
+                Enter a category name to add it to the system
+            </div>
+            <div class="form-row">
+                <div class="input-group">
+                    <label>Category Name</label>
+                    <input type="text" id="cat-name" placeholder="Enter category name">
+                </div>
+                <input type="hidden" id="edit-cat-id">
+                <button id="cat-add-btn" class="btn btn-success" onclick="addCategory()">Add Category</button>
+                <div id="cat-edit-controls" class="hidden" style="display: flex; gap: 0.5rem;">
+                    <button class="btn btn-success" onclick="saveCategoryEdit()">Save Changes</button>
+                    <button class="btn btn-secondary" onclick="cancelCategoryEdit()">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📂 All Categories</h2>
+            <div id="admin-cat-list" class="category-list">
+                <p style="color: var(--text-gray);">No categories yet. Add your first category above!</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🎯 How Categories Work in the Full System</h2>
+            <ul style="line-height: 1.8; color: var(--text-gray);">
+                <li><strong>Menu Organization:</strong> Categories help organize menu items (e.g., "Beverages", "Snacks", "Main Courses")</li>
+                <li><strong>Admin Management:</strong> Administrators can create, edit, and delete categories through the admin panel</li>
+                <li><strong>Menu Item Assignment:</strong> When adding menu items, admins select from available categories</li>
+                <li><strong>User Experience:</strong> Students can browse menu items by category for easier navigation</li>
+                <li><strong>Database Integration:</strong> Categories are stored in MySQL with proper relationships to menu items</li>
+                <li><strong>API Endpoints:</strong> RESTful API provides CRUD operations for category management</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Mock data storage (in real app, this would be in the database)
+        let categories = [
+            { id: 1, name: "Beverages" },
+            { id: 2, name: "Snacks" },
+            { id: 3, name: "Main Courses" }
+        ];
+        let nextId = 4;
+        let lastAction = 'None';
+
+        // Initialize the demo
+        function init() {
+            renderCategories();
+            updateStats();
+        }
+
+        // Add new category
+        function addCategory() {
+            const name = document.getElementById('cat-name').value.trim();
+            
+            if (!name) {
+                alert('Please enter a category name');
+                return;
+            }
+
+            const newCategory = {
+                id: nextId++,
+                name: name
+            };
+
+            categories.push(newCategory);
+            document.getElementById('cat-name').value = '';
+            
+            lastAction = 'Added';
+            renderCategories();
+            updateStats();
+        }
+
+        // Edit category
+        function editCategory(id, name) {
+            document.getElementById('cat-name').value = name;
+            document.getElementById('edit-cat-id').value = id;
+            
+            // Switch to edit mode
+            document.getElementById('cat-add-btn').classList.add('hidden');
+            document.getElementById('cat-edit-controls').classList.remove('hidden');
+            document.getElementById('cat-form-label').textContent = `✏️ Editing category: "${name}"`;
+            document.getElementById('cat-name').focus();
+        }
+
+        // Save category edit
+        function saveCategoryEdit() {
+            const id = parseInt(document.getElementById('edit-cat-id').value);
+            const name = document.getElementById('cat-name').value.trim();
+            
+            if (!name) {
+                alert('Please enter a category name');
+                return;
+            }
+
+            const categoryIndex = categories.findIndex(cat => cat.id === id);
+            if (categoryIndex !== -1) {
+                categories[categoryIndex].name = name;
+                cancelCategoryEdit();
+                lastAction = 'Updated';
+                renderCategories();
+                updateStats();
+            }
+        }
+
+        // Cancel category edit
+        function cancelCategoryEdit() {
+            document.getElementById('cat-name').value = '';
+            document.getElementById('edit-cat-id').value = '';
+            
+            // Restore add mode
+            document.getElementById('cat-edit-controls').classList.add('hidden');
+            document.getElementById('cat-add-btn').classList.remove('hidden');
+            document.getElementById('cat-form-label').textContent = '➕ Add a new category';
+        }
+
+        // Delete category
+        function deleteCategory(id) {
+            const category = categories.find(cat => cat.id === id);
+            if (!category) return;
+
+            if (confirm(`Delete category "${category.name}"? This action cannot be undone.`)) {
+                categories = categories.filter(cat => cat.id !== id);
+                lastAction = 'Deleted';
+                renderCategories();
+                updateStats();
+            }
+        }
+
+        // Render categories list
+        function renderCategories() {
+            const list = document.getElementById('admin-cat-list');
+            
+            if (categories.length === 0) {
+                list.innerHTML = '<p style="color: var(--text-gray);">No categories yet. Add your first category above!</p>';
+                return;
+            }
+
+            list.innerHTML = categories.map(cat => `
+                <div class="category-item">
+                    <span>${cat.name}<span class="category-id">(ID: ${cat.id})</span></span>
+                    <div class="category-actions">
+                        <button class="btn" onclick="editCategory(${cat.id}, '${cat.name.replace(/'/g, "\\'")}')">Edit</button>
+                        <button class="btn btn-secondary" onclick="deleteCategory(${cat.id})">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Update statistics
+        function updateStats() {
+            document.getElementById('total-categories').textContent = categories.length;
+            document.getElementById('last-action').textContent = lastAction;
+        }
+
+        // Handle Enter key in input field
+        document.getElementById('cat-name').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const editControls = document.getElementById('cat-edit-controls');
+                if (editControls.classList.contains('hidden')) {
+                    addCategory();
+                } else {
+                    saveCategoryEdit();
+                }
+            }
+        });
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
